@@ -1,0 +1,7 @@
+* text=auto
+*.MIX binary
+*.TTF binary
+*.TLK binary
+*.png binary
+*.bat text eol=crlf
+*.py text eol=lf
