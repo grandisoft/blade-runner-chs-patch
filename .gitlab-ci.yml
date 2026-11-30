@@ -1,57 +1,22 @@
-# 打 tag 时自动生成「解压覆盖」7z 包并发布到 Releases。
+# 打 tag 时同时生成两个「解压即用」7z 包并发布到 Releases：
+#   1) Classic  BladeRunner-CHS-vX.7z     覆盖 Classic\SUBTITLES.MIX + BRCN.TTF
+#   2) EE       BladeRunner-EE-CHS-vX.7z  运行 install_ee.bat 改写两个 .kpf
 # 全程使用 CI_JOB_TOKEN，不需要任何个人访问令牌。
 
 stages:
-  - package
   - release
-
-variables:
-  PKG_NAME: "blade-runner-chs"
-
-package:
-  stage: package
-  image: alpine:3.20
-  rules:
-    - if: '$CI_COMMIT_TAG'
-  before_script:
-    - apk add --no-cache p7zip
-  script:
-    - set -e
-    - VER="${CI_COMMIT_TAG#v}"
-    - NAME="BladeRunner-CHS-v${VER}.7z"
-    - mkdir -p stage/Classic
-    - cp patch/SUBTITLES_CN.MIX stage/Classic/SUBTITLES.MIX
-    - cp patch/BRCN.TTF stage/Classic/BRCN.TTF
-    - cp dist/extract-readme.txt "stage/使用说明.txt"
-    - cp "patch/字体许可.txt" "stage/字体许可.txt"
-    - cd stage
-    - 7z a -t7z -mx=9 -ms=on -mtc=off -mta=off "../$NAME" Classic "使用说明.txt" "字体许可.txt"
-    - cd ..
-    - 'echo "NAME=$NAME" > build.env'
-    - 'echo "VER=$VER" >> build.env'
-    - 'sha256sum "$NAME" | awk "{print \"SHA256=\" \$1}" >> build.env'
-    - 'stat -c "SIZE=%s" "$NAME" >> build.env'
-    - cat build.env
-  artifacts:
-    expire_in: 1 week
-    paths:
-      - "*.7z"
-    reports:
-      dotenv: build.env
 
 release:
   stage: release
   image: alpine:3.20
-  needs: [package]
   rules:
     - if: '$CI_COMMIT_TAG'
   before_script:
-    - apk add --no-cache curl jq
+    - apk add --no-cache p7zip curl jq
   script:
-    - set -e
-    - PKG_URL="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$PKG_NAME/$VER/$NAME"
-    - 'curl --fail --silent --show-error -H "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$NAME" "$PKG_URL"'
-    - sed -e "s/@SIZE@/$SIZE/g" -e "s/@SHA@/$SHA256/g" dist/release-desc.md > desc.md
-    - jq -n --rawfile desc desc.md --arg name "$CI_COMMIT_TAG — 经典修复版简体中文补丁" --arg tag "$CI_COMMIT_TAG" --arg url "$PKG_URL" --arg fname "$NAME" '{name:$name, tag_name:$tag, description:$desc, assets:{links:[{name:($fname + " — 解压即用"), url:$url, link_type:"package", filepath:("/" + $fname)}]}}' > payload.json
-    - 'curl --fail --silent --show-error -X POST -H "JOB-TOKEN: $CI_JOB_TOKEN" -H "Content-Type: application/json" --data @payload.json "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases"'
-    - echo "release created"
+    - sh ci/release.sh
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - "*.7z"

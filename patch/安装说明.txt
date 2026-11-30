@@ -2,6 +2,10 @@
 ================================================================
 版本：1.3（2026-11-30）
 
+注意：本包只适用于「经典版（含修复内容）」。
+     增强版重制模式请用另一个包 BladeRunner-EE-CHS-v1.3.7z
+     （双击 install_ee.bat 安装），两者互不影响，可以同时装。
+
 适用目录：
   <Steam>\steamapps\common\Blade Runner Enhanced Edition\Classic
 

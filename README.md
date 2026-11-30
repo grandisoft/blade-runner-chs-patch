@@ -1,31 +1,44 @@
-# 《银翼杀手》增强版 — 经典修复版 简体中文补丁
+# 《银翼杀手》Enhanced Edition 简体中文补丁
 
-给 **Blade Runner: Enhanced Edition** 的 *Classic with Restored Content*（经典修复版）模式加简体中文字幕。
+给 **Blade Runner: Enhanced Edition** 加简体中文，两种模式各有一个包，互不影响：
 
-- 原始游戏只提供英文/德文/法文/意文/西文/俄文字幕，官方从未做过简体中文的增强版字幕。
-- 本补丁以 **1997 年官方简体中文版**为译文来源，逐条对齐到增强版的字幕槽位，因此用词尽量保持当年官方译法。
-- 字幕条目的 **ID 与时间轴完全沿用英文原版**，不改变任何显示时机。
+| | ① 经典修复版 | ② 增强版本体 |
+| --- | --- | --- |
+| 对应模式 | 启动菜单「经典版（含修复内容）」 | 重制模式（默认那个） |
+| 改什么 | `Classic\SUBTITLES.MIX` + `BRCN.TTF` | `BladeRunnerEngine.kpf` 内的 `loc_en.txt` + `fonts.kpf` |
+| 装法 | 解压覆盖 | 双击 `install_ee.bat` |
+| 汉化范围 | 对白 5495 条 + 过场 345 条 | 同左，**外加**界面 / KIA 线索 / 场景名 / 对白选项 844 条 |
+| 包体积 | 11.5 MB | 3 MB |
 
-| 项目 | 数值 |
+- 游戏本体只提供英文/德文/法文/意文/西文/俄文，官方从未做过简体中文。
+- 译文以 **1997 年官方简体中文版**为底本，按增强版的文本编号逐条对齐，用词尽量保持当年官方译法。
+- 文本 ID 与时间轴完全沿用英文原版，不改变任何显示时机。
+
+## 下载（解压即用）
+
+到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载，或直接点：
+
+| 包 | 说明 |
 | --- | --- |
-| 版本 | v1.3（2026-11-30） |
-| 适用 | Classic with Restored Content（`bladerunner-rc`）；GOG 1997 原版 |
-| 游戏内对白 | 5495 条 |
-| 过场 / 视频字幕 | 345 条（26 个 TRE 资源） |
-| 采用 1997 官方措辞 | 对白 4621 条 + 过场 229 条 |
-| v1.3 逐句重译 / 术语统一 / 排版修整 | 391 条 / 157 处 / 682 处 |
+| **[BladeRunner-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-CHS-v1.3.7z)** | 经典修复版，解压覆盖 `Classic\` |
+| **[BladeRunner-EE-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-EE-CHS-v1.3.7z)** | 增强版本体，运行 `install_ee.bat` |
 
-## 支持范围
+两个都装也没问题——一个改 `Classic\` 里的文件，一个改根目录的 `.kpf`，互不干扰。
 
-| 平台 / 版本 | 支持 |
-| --- | --- |
-| Steam《增强版》→ 经典版（含修复内容） | ✅ |
-| GOG《增强版》→ 经典版（含修复内容） | ✅ |
-| GOG 单独售卖的原版（1997，ScummVM 封装） | ✅ 装法略有不同，见下 |
+## ① 经典修复版
 
-**增强版（重制）本身的内容不在支持范围内**——重制模式走的是另一套渲染与文本资源，本补丁只替换经典版的 `SUBTITLES.MIX`，对重制画面没有任何影响。
+拆包后把 `Classic` 文件夹整个拖到**游戏根目录**（即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），提示同名文件时选「替换 / 覆盖」，然后从 Steam / GOG 启动、选「经典版（含修复内容）」。
 
-只玩经典版的话，`Classic` 文件夹以外的文件可以整个删掉，不影响运行：Steam 版从约 12 GB 降到 1.8 GB（`bik\` 里 8 GB 的重制过场、根目录的 `HDFRAMES.DAT` / `COREANIM.DAT` 都用不上）。仓库里的 `tools/slim_classic.py` 就是干这个的：
+```
+...\Blade Runner Enhanced Edition\Classic\SUBTITLES.MIX   ← 中文字幕包
+...\Blade Runner Enhanced Edition\Classic\BRCN.TTF        ← 中文字体
+```
+
+解成 `Classic\Classic\...` 说明解多了一层，回到游戏根目录重新解压即可。
+
+**GOG 单独售卖的原版（1997，没有 `Classic\` 文件夹）**：把这两个文件放到 `STARTUP.MIX` 同级目录，进游戏后在 KIA → Game Settings 里把字幕打开。
+
+只玩经典版的话，`Classic` 文件夹以外的文件可以整个删掉，不影响运行：Steam 版约 12 GB → 1.8 GB（`bik\` 里 8 GB 的重制过场、根目录的 `HDFRAMES.DAT` / `COREANIM.DAT` 都用不上）。仓库里的 `tools/slim_classic.py` 就是干这个的：
 
 ```bash
 python tools/slim_classic.py                   # 演练：只列清单和可释放空间，不动文件
@@ -35,71 +48,76 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 
 动手前会按 ScummVM 引擎源码 `checkFiles()` 的清单核对经典版必需的 17 个文件，缺一个就中止；`scummvm.exe` 正在运行时不动；只删白名单里的条目，`Saves\`、`.workbuddy\` 之类一概不碰。删完想恢复：Steam 库里对该游戏执行「验证文件完整性」即可重新下载。
 
-### 原版（GOG 1997）怎么装
+## ② 增强版本体
 
-原版没有 `Classic` 子文件夹，也没有重制内容。把包里的 `SUBTITLES.MIX`、`BRCN.TTF` 直接放到 `STARTUP.MIX` 所在的游戏根目录（通常是 `X:\GOG Games\Blade Runner\`），覆盖同名字幕包；然后进游戏，在 KIA → Game Settings，或 ScummVM 的音频设置里把字幕打开。
+1. 退出游戏，把包解压到任意位置（不要解到 Steam 下载缓存里）。
+2. 双击 `install_ee.bat`。它会自动找到游戏目录、备份原文件，再把中文文本与字体写进两个 `.kpf` 容器。
+3. 从 Steam / GOG 启动。**游戏语言保持 English**——中文占用的是英文这套文本槽位。
+
+自动找不到游戏目录时手动指定：
+
+```
+install_ee.bat "D:\SteamLibrary\steamapps\common\Blade Runner Enhanced Edition"
+```
+
+安装器做的事：
+
+| 步骤 | 内容 |
+| --- | --- |
+| 定位 | 参数 → 自身所在目录 → 上级目录 → 注册表 `SteamPath` → `libraryfolders.vdf` 里每个库 → C:–I: 常见路径 |
+| 检查 | `BladeRunnerRemastered.exe` 在运行就中止，避免写到一半文件被占用 |
+| 备份 | 原始 `BladeRunnerEngine.kpf`、`fonts.kpf` 复制到 `_ee_chs_backup\`（仅首次，约 100 MB） |
+| 写入 | `loc_en.txt`（288 KB，STORE 存储，与原包一致）+ `fonts/NotoSans-Regular.ttf`、`NotoSans-Bold.ttf`、`Montserrat-Regular.ttf` 三份明体子集 |
+| 校验 | 读回条目核对大小，失败就自动从备份还原 |
+| 卸载 | `uninstall_ee.bat` 从 `_ee_chs_backup\` 还原 |
+
+> Steam 的「验证文件完整性」或游戏本体更新会把两个 `.kpf` 换回原版，中文随之消失。重新运行一次 `install_ee.bat` 即可，不用重新下载补丁。
 
 ## 效果
 
-![游戏内截图](docs/screenshot-street.png)
+经典修复版：
 
-![字体对比](patch/字体对比_游戏内.png)
+![经典版街景](docs/screenshot-street.png)
 
-字幕字体为「澹雅明体A」（I.Ming 一类的中式衬线体），横细竖粗，贴近 1997 原版中文版的宋体观感。不喜欢可以在 `Classic\BRCN.TTF` 换成任意 TTF。
+增强版本体（KIA 界面与对白）：
 
-## 下载（解压即用）
+![增强版 KIA](docs/screenshot-ee-kia.png)
 
-到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载最新包，或直接点：
+![增强版对白](docs/screenshot-ee-dialog.png)
 
-**[BladeRunner-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-CHS-v1.3.7z)** —— 约 11.5 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
-
-1. 用 7-Zip 打开压缩包，把里面的 `Classic` 文件夹整个拖到**游戏根目录**
-   （即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），
-   提示同名文件时选择「替换 / 覆盖」。
-2. 从 Steam / GOG 启动游戏，选「经典版（含修复内容）」。
-
-覆盖完成后：
-
-```
-...\Blade Runner Enhanced Edition\Classic\SUBTITLES.MIX   ← 中文字幕包
-...\Blade Runner Enhanced Edition\Classic\BRCN.TTF        ← 中文字体
-```
-
-解成 `Classic\Classic\...` 说明解压到了上一层进去，重新解压到游戏根目录即可。
-
-玩 GOG 单独售卖的原版（没有 `Classic\` 文件夹）时不要按上面拖整个文件夹，见上文「原版（GOG 1997）怎么装」。
-
-## 安装（手动 / 脚本）
-
-1. 关闭游戏。
-2. 备份 `Classic\SUBTITLES.MIX` 为 `SUBTITLES.MIX.bak`（打补丁前的原始英文包）。
-3. 把 `patch\SUBTITLES_CN.MIX` 复制为 `Classic\SUBTITLES.MIX`。
-4. 把 `patch\BRCN.TTF` 复制到 `Classic\BRCN.TTF`（字体必须放在这里，缺字体中文不显示）。
-5. 启动游戏：`Classic\ScummVM\scummvm.exe --config=scummvm-bladerunner.ini bladerunner-rc`，
-   或在 ScummVM 里选 “Blade Runner with Restored Content”。
-
-也可以直接双击 `patch\install.bat`（会自动备份并复制）。
-
-卸载：恢复 `SUBTITLES.MIX.bak` 为 `SUBTITLES.MIX`，删除 `Classic\BRCN.TTF`；或运行 `patch\uninstall.bat`。
+字幕字体为「澹雅明体A」（I.Ming 一类的中式衬线体），横细竖粗，贴近 1997 原版中文版的宋体观感。不喜欢可以换：经典版替换 `Classic\BRCN.TTF`；增强版把 `payload\font.ttf` 换成任意 TTF 后重跑安装程序。
 
 ## 补丁包内容
+
+**经典修复版**
 
 | 文件 | 说明 |
 | --- | --- |
 | `SUBTITLES_CN.MIX` | 中文字幕数据包（1.5 MB），替换原版 `SUBTITLES.MIX` |
 | `BRCN.TTF` | 中文字体，ScummVM 用它渲染 UTF-8 字幕 |
-| `安装说明.txt` | 同样的安装步骤（离线版） |
-| `install.bat` / `uninstall.bat` | 一键安装 / 卸载 |
-| `字体对比_游戏内.png` | 明体与黑体的实际游戏内对比 |
+| `使用说明.txt` | 离线版安装步骤 |
+| `字体许可.txt` | 字体版权声明 |
+
+**增强版本体**
+
+| 文件 | 说明 |
+| --- | --- |
+| `payload\loc_en.txt` | 中文文本（288 KB），写入 `BladeRunnerEngine.kpf` |
+| `payload\font.ttf` | 明体子集（2.6 MB），写入 `fonts.kpf` 的三个字体条目 |
+| `install_ee.bat` / `install_ee.ps1` | 安装 |
+| `uninstall_ee.bat` / `uninstall_ee.ps1` | 卸载 / 还原 |
+| `使用说明.txt` | 离线版安装步骤 |
 
 ## 更新日志
 
-**v1.3**（2026-11-30）— 译文精修
+**v1.3**（2026-11-30）— 译文精修 + 增强版支持
 
+- **新增增强版本体补丁**：界面 / KIA 线索 / 场景名 / 对白选项 844 条人工翻译，对白与过场字幕与经典版同源
 - 逐句比对英文原句，重译 **391 条**与原文不符的台词（含 11 条重复字符乱码，如「取取取取…」「叫叫叫叫…」）
 - 人名/术语统一 **157 处**：泰瑞尔、萨迪克、艾森杜勒、厄利Q、豪伊·李、克丽丝托·斯蒂尔、双子座战役、银翼杀手
 - 标点与空格按中文排版修正 **682 处**（半角转全角、去掉汉字间多余空格）
 - 动宾错位、张冠李戴的短句（如 `Piercing?` 曾译作「虎视眈眈的」）已全部纠正
+- 字体子集补齐原版界面字体里的箭头与几何符号（`←` `→` `◀` `▶` 等在菜单里有用到）
 
 **v1.2**（2026-11-30）— 字体换为「澹雅明体A」，去掉字幕包里内嵌的 9.7 MB 字体，包体 11.3 MB → 1.5 MB
 
@@ -107,13 +125,14 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 
 ## 已知限制
 
-- 游戏菜单、KIA 界面、物品名仍是英文——这些文本不在 `SUBTITLES.MIX` 里，属于引擎/界面资源（增强版重制模式的界面汉化是另一套补丁，与本包独立）。
-- 仍有约 10% 的台词属于「意思对但文风生硬」的机器翻译残留，介词短语式的欧化句式较明显；专有名词已按官方译名统一（麦考依、泰瑞尔、艾索……）。
+- 片头 CG 的中文字幕会与画面里已烧死的英文字幕重叠，该段未做字幕。
+- 对白字幕中约 10% 属于「意思对但文风生硬」的机器翻译残留，介词短语式的欧化句式较明显；界面与 KIA 词条已全部人工翻译。
 - 只做了简体中文。繁体需要另做一套字形与用词。
+- 增强版补丁在游戏更新或 Steam 校验后失效，需要重跑安装程序。
 
 ## 技术实现
 
-见 [docs/technical-notes.md](docs/technical-notes.md)：MIX/TRE 容器格式、字幕 ID 的语义、中英对齐算法、字体加载路径，以及踩过的坑。
+见 [docs/technical-notes.md](docs/technical-notes.md)：MIX/TRE 容器格式、字幕 ID 的语义、中英对齐算法、字体加载路径，以及 `.kpf` 的 ZIP 结构与改写方式。
 
 源码在 `tools/`：
 
@@ -125,15 +144,16 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 | `build_v2.py` | 最终构建：官方原文优先、ID 原样保留、译名统一 |
 | `zh_polish.py` | 字幕后处理：逐句重译表 `subfix.json`、术语统一、中文标点排版 |
 | `slim_classic.py` | 只保留经典修复版、删除增强版文件的瘦身脚本 |
-| `ee_build.py` / `ee_font.py` | 增强版（重制）用：把字幕与界面词条写进 `loc_en.txt`、替换并子集化界面字体 |
+| `ee_build.py` | 增强版：把字幕与界面词条写进 `loc_en.txt` |
+| `ee_font.py` | 增强版：生成明体子集并替换 `fonts.kpf` 里的三份界面字体 |
 | `ui_zh_manual.json` | 增强版界面 / KIA / 线索 / 对白选项 844 条人工精翻词条 |
 
 复现整套流程需要 1997 年官方简体中文版（`95blade.dll` + `BLADE95M.TXT`）与增强版原版 `SUBTITLES.MIX`，两者都不随本仓库分发。
 
 ## 许可
 
-- `tools/` 下的脚本：MIT（见 [LICENSE](LICENSE)）。
-- `patch/BRCN.TTF`：澹雅明体A（I.Ming 衍生），**IPA Font License v1.0**，允许再分发，详见 [patch/字体许可.txt](patch/字体许可.txt)。
+- `tools/`、`ci/`、`patch/ee/` 下的脚本：MIT（见 [LICENSE](LICENSE)）。
+- 字体「澹雅明体A」（I.Ming 衍生）：**IPA Font License v1.0**，允许再分发，详见 [patch/字体许可.txt](patch/字体许可.txt)。
 - 字幕文本：来源于 1997 年官方简体中文版的游戏内文本，版权归原权利方所有；本补丁未包含任何游戏本体文件。
 
 ## 免责声明

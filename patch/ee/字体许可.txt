@@ -1,0 +1,16 @@
+本补丁包内的 BRCN.TTF 为「澹雅明体A」（Danya Ming A）。
+
+  字体名：澹雅明体A / I.Ming
+  版权  ：Copyright © 2013-2020 Ichiten Fonts Project（一点字坊、新愚公）;
+          Information-technology Promotion Agency, Japan (IPA), 2011-2018
+  许可  ：IPA Font License v1.0（IPA フォント・ライセンス v1.0）
+  条款  ：http://ipafont.ipa.go.jp/ipa_font_license_v1.html
+  获取  ：猫啃网等字体站点可免费下载原文件
+
+IPA Font License v1.0 允许免费使用、复制、合并、修改、再分发本字体，
+包含商业用途；再分发时需保留上述版权声明与许可证声明，且不得单独销售
+字体本身。本仓库按原样再分发未经修改的字体文件，仅用于游戏字幕渲染。
+
+若你所在地区的法律或你个人的使用场景不接受该许可，请删除
+patch\BRCN.TTF，改用系统自带字体（例如把 C:\Windows\Fonts\simhei.ttf
+复制到 Classic\BRCN.TTF）。注意系统字体不可随本补丁再分发。
