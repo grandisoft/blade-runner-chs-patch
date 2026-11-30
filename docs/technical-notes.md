@@ -95,8 +95,34 @@ _font    = Graphics::loadTTFFont(*stream, 18);
 | 字幕中文变方块/空白 | 字体缺失，或 `SBTLVERS.TRE` 里字体名不对 | 放 `Classic\BRCN.TTF`，字体名写对 |
 | 机翻出现乱码 | 模型对短句异常输出 | 正则检测私用区/谚文/西里尔 + 人工表 |
 | 截图全黑 | 独占全屏下抓不到 | 配置里临时 `fullscreen=false` |
+| 增强版放散文件不生效 | KEX 只读 `.kpf` 内条目 | 改写 ZIP 条目，见第 9 节 |
+| 增强版菜单全变方块 | 字体子集没带上原版界面字体里的箭头/几何符号 | 子集里并入原版三份字体的全部码位 |
 
-## 9. 瘦身脚本
+## 9. 增强版（重制模式）的文本与字体
+
+重制模式是 KEX 引擎（idTech 血统），和经典模式没有半点关系。它的所有 `.kpf` 都是**标准 ZIP**，用任何解压工具都能打开：
+
+| 容器 | 大小 | 关键条目 |
+| --- | --- | --- |
+| `BladeRunnerEngine.kpf` | 78 MB / 391 项 | `loc_en.txt`（全部界面与字幕文本） |
+| `fonts.kpf` | 21 MB / 17 项 | `fonts/NotoSans-Regular.ttf`、`NotoSans-Bold.ttf`、`Montserrat-Regular.ttf`（真 TTF） |
+| `BladeRunner.kpf` | 1.16 GB | 场景与贴图 |
+| `BladeRunnerLoc.kpf` | 630 MB | 各语言语音 |
+
+`loc_en.txt` 是 INI 风格：`[段名]` 加 `id = "文本"`。关键段：
+
+- `[subtitles]` —— 5495 条对白字幕，**id 与 `audio\` 里的语音、以及经典版 TRE 的 id 完全对应**，所以经典版的译文可以按 id 直接搬过来，不需要重译也不需要重新对齐时间轴。
+- 23 个过场段（`[INTRO_E]`、`[END06_E]`……），键名是 `起始帧_结束帧_E`，id 语义与经典版 TRE 相同：高 16 位结束帧、低 16 位起始帧。条数与对应 TRE 逐条相等。
+- 其余界面段：`[ui]`（163 条）、`[clues]`（288）、`[dlgmenu]`（158）、`[scenes]`（121）、`[actors]`（74）、`[clues]`/`[crimes]`/`[spindest]`/`[scorers]`/`[vk]` 等，共 844 条，是菜单、KIA 线索板、物品与场景名。
+
+字体由引擎用 FreeType 现场生成图集（`kexFont::LoadTrueTypeFont`），**按字符像素宽度断行**，所以中文不需要手工插换行：实测 40 字起自动折两行，60 字仍是两行不溢出。
+
+写入方式有两种，实测只有第二种可行：
+
+1. ~~在游戏根目录放散文件 `loc_en.txt`、`fonts\NotoSans-Regular.ttf`~~ —— 引擎只认 `.kpf` 内的条目，散文件被无视（主菜单仍是英文）。
+2. 直接改写 ZIP 条目：PowerShell 的 `System.IO.Compression.ZipArchiveMode::Update` 打开 `.kpf`，删掉旧条目再写新条目，98 MB 的文件几秒完成。首次安装把原始 `.kpf` 备份到 `_ee_chs_backup\`，卸载时复制回去。
+
+## 10. 瘦身脚本
 
 `slim_classic.py` 依据源码 `checkFiles()` 的必需文件清单（17 个 + `HDFRAMES.DAT`）判断经典模式依赖，保留 `Classic\`，删除增强版专属的 exe / KPF / Bink 影片 / 顶层重复 DAT。默认演练，`--apply` 才真删，`--trash` 改为移动到 `_EE_removed\`。
 
