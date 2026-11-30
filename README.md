@@ -8,12 +8,12 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 版本 | v1.2（2026-11-30） |
+| 版本 | v1.3（2026-11-30） |
 | 适用 | Classic with Restored Content（`bladerunner-rc`）；GOG 1997 原版 |
 | 游戏内对白 | 5495 条 |
 | 过场 / 视频字幕 | 345 条（26 个 TRE 资源） |
 | 采用 1997 官方措辞 | 对白 4621 条 + 过场 229 条 |
-| 其余 | 离线机器翻译，中文与对应英文台词一致 |
+| v1.3 逐句重译 / 术语统一 / 排版修整 | 391 条 / 157 处 / 682 处 |
 
 ## 支持范围
 
@@ -51,7 +51,7 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 
 到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载最新包，或直接点：
 
-**[BladeRunner-CHS-v1.2.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.2/downloads/BladeRunner-CHS-v1.2.7z)** —— 11.5 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
+**[BladeRunner-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-CHS-v1.3.7z)** —— 约 11.5 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
 
 1. 用 7-Zip 打开压缩包，把里面的 `Classic` 文件夹整个拖到**游戏根目录**
    （即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），
@@ -92,10 +92,23 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 | `install.bat` / `uninstall.bat` | 一键安装 / 卸载 |
 | `字体对比_游戏内.png` | 明体与黑体的实际游戏内对比 |
 
+## 更新日志
+
+**v1.3**（2026-11-30）— 译文精修
+
+- 逐句比对英文原句，重译 **391 条**与原文不符的台词（含 11 条重复字符乱码，如「取取取取…」「叫叫叫叫…」）
+- 人名/术语统一 **157 处**：泰瑞尔、萨迪克、艾森杜勒、厄利Q、豪伊·李、克丽丝托·斯蒂尔、双子座战役、银翼杀手
+- 标点与空格按中文排版修正 **682 处**（半角转全角、去掉汉字间多余空格）
+- 动宾错位、张冠李戴的短句（如 `Piercing?` 曾译作「虎视眈眈的」）已全部纠正
+
+**v1.2**（2026-11-30）— 字体换为「澹雅明体A」，去掉字幕包里内嵌的 9.7 MB 字体，包体 11.3 MB → 1.5 MB
+
+**v1.1**（2026-11-29）— 首个可用版本
+
 ## 已知限制
 
-- 游戏菜单、KIA 界面、物品名仍是英文——这些文本不在 `SUBTITLES.MIX` 里，属于引擎/界面资源。
-- 约 14% 的台词为离线机器翻译（官方版没有对应句子或对不齐），措辞可能不如官方自然；专有名词已按官方译名统一（麦考依、泰里尔、艾索……）。
+- 游戏菜单、KIA 界面、物品名仍是英文——这些文本不在 `SUBTITLES.MIX` 里，属于引擎/界面资源（增强版重制模式的界面汉化是另一套补丁，与本包独立）。
+- 仍有约 10% 的台词属于「意思对但文风生硬」的机器翻译残留，介词短语式的欧化句式较明显；专有名词已按官方译名统一（麦考依、泰瑞尔、艾索……）。
 - 只做了简体中文。繁体需要另做一套字形与用词。
 
 ## 技术实现
@@ -110,7 +123,10 @@ python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是�
 | `translate_all.py` | 英文台词全量离线机翻（argostranslate） |
 | `align_v2.py` | 机翻作桥 + 二元字组打分，产出中英锚点链 |
 | `build_v2.py` | 最终构建：官方原文优先、ID 原样保留、译名统一 |
+| `zh_polish.py` | 字幕后处理：逐句重译表 `subfix.json`、术语统一、中文标点排版 |
 | `slim_classic.py` | 只保留经典修复版、删除增强版文件的瘦身脚本 |
+| `ee_build.py` / `ee_font.py` | 增强版（重制）用：把字幕与界面词条写进 `loc_en.txt`、替换并子集化界面字体 |
+| `ui_zh_manual.json` | 增强版界面 / KIA / 线索 / 对白选项 844 条人工精翻词条 |
 
 复现整套流程需要 1997 年官方简体中文版（`95blade.dll` + `BLADE95M.TXT`）与增强版原版 `SUBTITLES.MIX`，两者都不随本仓库分发。
 
