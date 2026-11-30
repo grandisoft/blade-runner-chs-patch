@@ -9,11 +9,35 @@
 | 项目 | 数值 |
 | --- | --- |
 | 版本 | v1.2（2026-11-30） |
-| 适用 | Classic with Restored Content（`bladerunner-rc`） |
+| 适用 | Classic with Restored Content（`bladerunner-rc`）；GOG 1997 原版 |
 | 游戏内对白 | 5495 条 |
 | 过场 / 视频字幕 | 345 条（26 个 TRE 资源） |
 | 采用 1997 官方措辞 | 对白 4621 条 + 过场 229 条 |
 | 其余 | 离线机器翻译，中文与对应英文台词一致 |
+
+## 支持范围
+
+| 平台 / 版本 | 支持 |
+| --- | --- |
+| Steam《增强版》→ 经典版（含修复内容） | ✅ |
+| GOG《增强版》→ 经典版（含修复内容） | ✅ |
+| GOG 单独售卖的原版（1997，ScummVM 封装） | ✅ 装法略有不同，见下 |
+
+**增强版（重制）本身的内容不在支持范围内**——重制模式走的是另一套渲染与文本资源，本补丁只替换经典版的 `SUBTITLES.MIX`，对重制画面没有任何影响。
+
+只玩经典版的话，`Classic` 文件夹以外的文件可以整个删掉，不影响运行：Steam 版从约 12 GB 降到 1.8 GB（`bik\` 里 8 GB 的重制过场、根目录的 `HDFRAMES.DAT` / `COREANIM.DAT` 都用不上）。仓库里的 `tools/slim_classic.py` 就是干这个的：
+
+```bash
+python tools/slim_classic.py                   # 演练：只列清单和可释放空间，不动文件
+python tools/slim_classic.py --apply           # 真删
+python tools/slim_classic.py --apply --trash   # 移到 _EE_removed\ 而不是删除，可反悔
+```
+
+动手前会按 ScummVM 引擎源码 `checkFiles()` 的清单核对经典版必需的 17 个文件，缺一个就中止；`scummvm.exe` 正在运行时不动；只删白名单里的条目，`Saves\`、`.workbuddy\` 之类一概不碰。删完想恢复：Steam 库里对该游戏执行「验证文件完整性」即可重新下载。
+
+### 原版（GOG 1997）怎么装
+
+原版没有 `Classic` 子文件夹，也没有重制内容。把包里的 `SUBTITLES.MIX`、`BRCN.TTF` 直接放到 `STARTUP.MIX` 所在的游戏根目录（通常是 `X:\GOG Games\Blade Runner\`），覆盖同名字幕包；然后进游戏，在 KIA → Game Settings，或 ScummVM 的音频设置里把字幕打开。
 
 ## 效果
 
@@ -32,7 +56,7 @@
 1. 用 7-Zip 打开压缩包，把里面的 `Classic` 文件夹整个拖到**游戏根目录**
    （即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），
    提示同名文件时选择「替换 / 覆盖」。
-2. 从 Steam 启动游戏，选「经典版（含修复内容）」。
+2. 从 Steam / GOG 启动游戏，选「经典版（含修复内容）」。
 
 覆盖完成后：
 
@@ -42,6 +66,8 @@
 ```
 
 解成 `Classic\Classic\...` 说明解压到了上一层进去，重新解压到游戏根目录即可。
+
+玩 GOG 单独售卖的原版（没有 `Classic\` 文件夹）时不要按上面拖整个文件夹，见上文「原版（GOG 1997）怎么装」。
 
 ## 安装（手动 / 脚本）
 
