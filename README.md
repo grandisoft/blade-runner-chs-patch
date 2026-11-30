@@ -23,7 +23,27 @@
 
 字幕字体为「澹雅明体A」（I.Ming 一类的中式衬线体），横细竖粗，贴近 1997 原版中文版的宋体观感。不喜欢可以在 `Classic\BRCN.TTF` 换成任意 TTF。
 
-## 安装
+## 下载（解压即用）
+
+到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载最新包：
+
+**`BladeRunner-CHS-v1.2.7z`** —— 12 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
+
+1. 用 7-Zip 打开压缩包，把里面的 `Classic` 文件夹整个拖到**游戏根目录**
+   （即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），
+   提示同名文件时选择「替换 / 覆盖」。
+2. 从 Steam 启动游戏，选「经典版（含修复内容）」。
+
+覆盖完成后：
+
+```
+...\Blade Runner Enhanced Edition\Classic\SUBTITLES.MIX   ← 中文字幕包
+...\Blade Runner Enhanced Edition\Classic\BRCN.TTF        ← 中文字体
+```
+
+解成 `Classic\Classic\...` 说明解压到了上一层进去，重新解压到游戏根目录即可。
+
+## 安装（手动 / 脚本）
 
 1. 关闭游戏。
 2. 备份 `Classic\SUBTITLES.MIX` 为 `SUBTITLES.MIX.bak`（打补丁前的原始英文包）。
