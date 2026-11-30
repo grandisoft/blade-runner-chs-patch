@@ -44,7 +44,7 @@ function Get-Candidates {
 }
 
 Write-Host ""
-Write-Host "  Blade Runner Enhanced Edition 简体中文补丁  v1.3" -ForegroundColor Cyan
+Write-Host "  Blade Runner Enhanced Edition 简体中文补丁  v1.4" -ForegroundColor Cyan
 Write-Host "  ------------------------------------------------" -ForegroundColor DarkGray
 Write-Host ""
 

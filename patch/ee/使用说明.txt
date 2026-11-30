@@ -1,9 +1,9 @@
 Blade Runner Enhanced Edition
-增强版（重制模式）简体中文补丁   v1.3
+增强版（重制模式）简体中文补丁   v1.4
 =========================================================
 
 这是给「增强版本体」（重制模式）用的补丁。
-如果你要的是 Classic（经典修复版），请下载 BladeRunner-CHS-v1.3.7z，
+如果你要的是 Classic（经典修复版），请下载 BladeRunner-CHS-v1.4.7z，
 那个包只改 Classic\SUBTITLES.MIX，和本包互不影响，可以同时装。
 
 

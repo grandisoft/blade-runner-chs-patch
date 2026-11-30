@@ -20,8 +20,8 @@
 
 | 包 | 说明 |
 | --- | --- |
-| **[BladeRunner-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-CHS-v1.3.7z)** | 经典修复版，解压覆盖 `Classic\` |
-| **[BladeRunner-EE-CHS-v1.3.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.3/downloads/BladeRunner-EE-CHS-v1.3.7z)** | 增强版本体，运行 `install_ee.bat` |
+| **[BladeRunner-CHS-v1.4.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.4/downloads/BladeRunner-CHS-v1.4.7z)** | 经典修复版，解压覆盖 `Classic\` |
+| **[BladeRunner-EE-CHS-v1.4.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.4/downloads/BladeRunner-EE-CHS-v1.4.7z)** | 增强版本体，运行 `install_ee.bat` |
 
 两个都装也没问题——一个改 `Classic\` 里的文件，一个改根目录的 `.kpf`，互不干扰。
 
@@ -67,7 +67,7 @@ install_ee.bat "D:\SteamLibrary\steamapps\common\Blade Runner Enhanced Edition"
 | 定位 | 参数 → 自身所在目录 → 上级目录 → 注册表 `SteamPath` → `libraryfolders.vdf` 里每个库 → C:–I: 常见路径 |
 | 检查 | `BladeRunnerRemastered.exe` 在运行就中止，避免写到一半文件被占用 |
 | 备份 | 原始 `BladeRunnerEngine.kpf`、`fonts.kpf` 复制到 `_ee_chs_backup\`（仅首次，约 100 MB） |
-| 写入 | `loc_en.txt`（288 KB，STORE 存储，与原包一致）+ `fonts/NotoSans-Regular.ttf`、`NotoSans-Bold.ttf`、`Montserrat-Regular.ttf` 三份明体子集 |
+| 写入 | `loc_en.txt`（292 KB，STORE 存储，与原包一致）+ `fonts/NotoSans-Regular.ttf`、`NotoSans-Bold.ttf`、`Montserrat-Regular.ttf` 三份明体子集 |
 | 校验 | 读回条目核对大小，失败就自动从备份还原 |
 | 卸载 | `uninstall_ee.bat` 从 `_ee_chs_backup\` 还原 |
 
@@ -102,13 +102,21 @@ install_ee.bat "D:\SteamLibrary\steamapps\common\Blade Runner Enhanced Edition"
 
 | 文件 | 说明 |
 | --- | --- |
-| `payload\loc_en.txt` | 中文文本（288 KB），写入 `BladeRunnerEngine.kpf` |
+| `payload\loc_en.txt` | 中文文本（292 KB），写入 `BladeRunnerEngine.kpf` |
 | `payload\font.ttf` | 明体子集（2.6 MB），写入 `fonts.kpf` 的三个字体条目 |
 | `install_ee.bat` / `install_ee.ps1` | 安装 |
 | `uninstall_ee.bat` / `uninstall_ee.ps1` | 卸载 / 还原 |
 | `使用说明.txt` | 离线版安装步骤 |
 
 ## 更新日志
+
+**v1.4**（2026-12-01）— 全量人工润色
+
+- 把剩下的 **1275 条**机器翻译台词逐句按英文原文重写，不再有欧化句式与硬译（例：`Screwed the pooch, Slim.` → 「搞砸了，斯林。」；`It's the way of all flesh, baby.` → 「众生皆有一死，宝贝。」）
+- 至此 **5495 条对白全部过人工**：1997 官方原文照录，其余逐句重译或润色
+- 顺带修掉 1 条带乱码标点的句子（`甚至一个复制人。。....`）
+- 增强版字体子集按新文本重建（2231 个用字，零缺字），`loc_en.txt` 292 KB
+- 经典版与增强版同步更新，两个包都升到 v1.4
 
 **v1.3**（2026-11-30）— 译文精修 + 增强版支持
 
@@ -126,7 +134,7 @@ install_ee.bat "D:\SteamLibrary\steamapps\common\Blade Runner Enhanced Edition"
 ## 已知限制
 
 - 片头 CG 的中文字幕会与画面里已烧死的英文字幕重叠，该段未做字幕。
-- 对白字幕中约 10% 属于「意思对但文风生硬」的机器翻译残留，介词短语式的欧化句式较明显；界面与 KIA 词条已全部人工翻译。
+- 少数街头黑话（`chinyen`、`skin-job`、`zipper-head`）按中文语感意译，未逐字对应；如需原汁原味的 1982 年式译法可自行改 `tools/polish_final.json`。
 - 只做了简体中文。繁体需要另做一套字形与用词。
 - 增强版补丁在游戏更新或 Steam 校验后失效，需要重跑安装程序。
 
@@ -146,6 +154,7 @@ install_ee.bat "D:\SteamLibrary\steamapps\common\Blade Runner Enhanced Edition"
 | `slim_classic.py` | 只保留经典修复版、删除增强版文件的瘦身脚本 |
 | `ee_build.py` | 增强版：把字幕与界面词条写进 `loc_en.txt` |
 | `ee_font.py` | 增强版：生成明体子集并替换 `fonts.kpf` 里的三份界面字体 |
+| `polish_apply.py` | 把逐句精翻结果 `polish_final.json` 写回 `SUBTITLES_CN.MIX`（1275 条） |
 | `ui_zh_manual.json` | 增强版界面 / KIA / 线索 / 对白选项 844 条人工精翻词条 |
 
 复现整套流程需要 1997 年官方简体中文版（`95blade.dll` + `BLADE95M.TXT`）与增强版原版 `SUBTITLES.MIX`，两者都不随本仓库分发。
