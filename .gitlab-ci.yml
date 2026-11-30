@@ -16,7 +16,6 @@ release:
   script:
     - sh ci/release.sh
   artifacts:
-    when: always
     expire_in: 1 week
     paths:
-      - "*.7z"
+      - ".out/*.7z"

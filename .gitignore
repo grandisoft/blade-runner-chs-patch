@@ -5,3 +5,4 @@ slim_classic.log
 _EE_removed/
 .DS_Store
 docs/技术细节.md
+.out/
