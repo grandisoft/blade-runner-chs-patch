@@ -1,0 +1,89 @@
+# 打 tag 时自动生成「解压覆盖」7z 包并发布到 Releases。
+# 全程使用 CI_JOB_TOKEN，不需要任何个人访问令牌。
+
+stages:
+  - package
+  - release
+
+variables:
+  PKG_NAME: "blade-runner-chs"
+
+package:
+  stage: package
+  image: alpine:3.20
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  before_script:
+    - apk add --no-cache p7zip
+  script:
+    - set -e
+    - VER="${CI_COMMIT_TAG#v}"
+    - NAME="BladeRunner-CHS-v${VER}.7z"
+    - mkdir -p stage/Classic
+    - cp patch/SUBTITLES_CN.MIX stage/Classic/SUBTITLES.MIX
+    - cp patch/BRCN.TTF stage/Classic/BRCN.TTF
+    - cp dist/extract-readme.txt "stage/使用说明.txt"
+    - cp "patch/字体许可.txt" "stage/字体许可.txt"
+    - cd stage
+    - 7z a -t7z -mx=9 -ms=on -mtc=off -mta=off "../$NAME" Classic "使用说明.txt" "字体许可.txt"
+    - cd ..
+    - 'echo "NAME=$NAME" > build.env'
+    - 'echo "VER=$VER" >> build.env'
+    - 'sha256sum "$NAME" | awk "{print \"SHA256=\" \$1}" >> build.env'
+    - 'stat -c "SIZE=%s" "$NAME" >> build.env'
+    - cat build.env
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - "*.7z"
+    reports:
+      dotenv: build.env
+
+release:
+  stage: release
+  image: alpine:3.20
+  needs: [package]
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - set -e
+    - PKG_URL="$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/$PKG_NAME/$VER/$NAME"
+    - 'curl --fail --silent --show-error -H "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$NAME" "$PKG_URL"'
+    - cat > desc.md <<'DESC'
+## 解压即用
+
+下载下面的 7z，把包里的 `Classic` 文件夹整个拖到**游戏根目录**（同时含有 `BladeRunnerRemastered.exe` 与 `Classic\` 的那一层），提示同名文件时选择「替换 / 覆盖」，然后从 Steam 启动、选「经典版（含修复内容）」。
+
+覆盖后应当是：
+
+```
+...\Blade Runner Enhanced Edition\Classic\SUBTITLES.MIX   中文字幕包
+...\Blade Runner Enhanced Edition\Classic\BRCN.TTF        字幕字体
+```
+
+解成 `Classic\Classic\...` 说明解压进去了一层，回到游戏根目录重新解压即可。
+
+## 本次内容
+
+- 字幕 ID 与时间轴逐条沿用英文原版，不改变任何显示时机
+- 游戏内对白 5495 条、过场字幕 345 条（26 个 TRE 资源）全部中文化
+- 其中 4621 条对白 + 229 条过场字幕直接采用 1997 官方简体中文版原文措辞
+- 其余为离线机器翻译，专有名词按官方译名统一（麦考依、泰里尔、艾索……）
+- 字幕字体为中式衬线明体「澹雅明体A」，横细竖粗，贴近当年原版宋体观感
+- 字体不再内嵌进字幕包，包体 11 MB → 1.5 MB
+
+## 卸载
+
+Steam 库 → 右键游戏 → 属性 → 已安装文件 → 验证文件完整性，会自动还原英文包并清掉多余文件。
+
+## 说明
+
+不含游戏本体。字幕文本整理自 1997 年官方简体中文版，仅供个人学习交流，权利归原权利人所有。字体为 IPA Font License v1.0，可随包再分发，详见包内 `字体许可.txt`。
+DESC
+    - sed -i "s/@SIZE@/$SIZE/g; s/@SHA@/$SHA256/g" desc.md
+    - printf '\n| 大小 | %s 字节 |\n| SHA-256 | `%s` |\n' "$SIZE" "$SHA256" >> desc.md
+    - jq -n --rawfile desc desc.md --arg name "$CI_COMMIT_TAG — 经典修复版简体中文补丁" --arg tag "$CI_COMMIT_TAG" --arg url "$PKG_URL" --arg fname "$NAME" '{name:$name, tag_name:$tag, description:$desc, assets:{links:[{name:($fname + " — 解压即用"), url:$url, link_type:"package", filepath:("/" + $fname)}]}}' > payload.json
+    - 'curl --fail --silent --show-error -X POST -H "JOB-TOKEN: $CI_JOB_TOKEN" -H "Content-Type: application/json" --data @payload.json "$CI_API_V4_URL/projects/$CI_PROJECT_ID/releases"'
+    - echo "release created"
