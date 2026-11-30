@@ -25,9 +25,9 @@
 
 ## 下载（解压即用）
 
-到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载最新包：
+到 [Releases](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases) 下载最新包，或直接点：
 
-**`BladeRunner-CHS-v1.2.7z`** —— 12 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
+**[BladeRunner-CHS-v1.2.7z](https://gitlab.com/wknet1988/blade-runner-chs-patch/-/releases/v1.2/downloads/BladeRunner-CHS-v1.2.7z)** —— 11.5 MB（内含 26 MB 数据，7z 极限压缩，LZMA2 + 固实块）
 
 1. 用 7-Zip 打开压缩包，把里面的 `Classic` 文件夹整个拖到**游戏根目录**
    （即同时含有 `BladeRunnerRemastered.exe` 和 `Classic\` 的那一层），
